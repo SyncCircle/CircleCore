@@ -25,16 +25,16 @@ public class GamemodeCommand implements CommandExecutor {
     }
 
     @Override
-    public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String[] strings) {
-        if(!commandSender.hasPermission("circle.command.gamemode")) {
-            commandSender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+        if(!sender.hasPermission("circle.command.gamemode")) {
+            sender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
             return true;
         }
 
         GameMode gamemode = null;
         String gamemodeName = "";
-        if(strings.length != 0) {
-            switch (strings[0]) {
+        if(args.length != 0) {
+            switch (args[0]) {
                 case "survival", "0" -> {
                     gamemode = GameMode.SURVIVAL;
                     gamemodeName = "Überlebensmodus";
@@ -55,8 +55,8 @@ public class GamemodeCommand implements CommandExecutor {
         }
 
         //GameMode self
-        if(strings.length == 1) {
-            if(!(commandSender instanceof Player player)) return true;
+        if(args.length == 1) {
+            if(!(sender instanceof Player player)) return true;
 
             if(!player.hasPermission("circle.command.gamemode." + gamemode)) {
                 player.sendMessage(MiniMessage.miniMessage().deserialize((MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION))));
@@ -64,7 +64,7 @@ public class GamemodeCommand implements CommandExecutor {
             }
 
             if(gamemode == null) {
-                player.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_INVALID), Map.of("%suggestion%", new ComparisonUtil<>(strings[0], List.of("0", "1", "2", "3", "survival", "creative", "adventure", "spectator")).getBestMatch()))));
+                player.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_INVALID), Map.of("%suggestion%", new ComparisonUtil<>(args[0], List.of("0", "1", "2", "3", "survival", "creative", "adventure", "spectator")).getBestMatch()))));
                 return true;
             }
 
@@ -74,29 +74,29 @@ public class GamemodeCommand implements CommandExecutor {
         }
 
         //GameMode other
-        if(strings.length == 2) {
-            if(!commandSender.hasPermission("circle.command.gamemode." + gamemode + ".other")) {
-                commandSender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
+        if(args.length == 2) {
+            if(!sender.hasPermission("circle.command.gamemode." + gamemode + ".other")) {
+                sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 
             if(gamemode == null) {
-                commandSender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_INVALID), Map.of("%suggestion%", new ComparisonUtil<>(strings[0], List.of("0", "1", "2", "3", "survival", "creative", "adventure", "spectator")).getBestMatch()))));
+                sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_INVALID), Map.of("%suggestion%", new ComparisonUtil<>(args[0], List.of("0", "1", "2", "3", "survival", "creative", "adventure", "spectator")).getBestMatch()))));
                 return true;
             }
 
-            Player target = this.plugin.getServer().getPlayer(strings[1]);
+            Player target = this.plugin.getServer().getPlayer(args[1]);
             if(target == null) {
-                commandSender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_INVALID_PLAYER), Map.of("%suggestion%", new ComparisonUtil<>(strings[1], this.plugin.getServer().getOnlinePlayers(), Player::getName).getBestMatch()))));
+                sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_INVALID_PLAYER), Map.of("%suggestion%", new ComparisonUtil<>(args[1], this.plugin.getServer().getOnlinePlayers(), Player::getName).getBestMatch()))));
                 return true;
             }
 
             target.setGameMode(gamemode);
             target.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_CHANGED), Map.of("%gamemode%", gamemodeName))));
-            commandSender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_CHANGED_OTHER), Map.of("%player%", target.getName(), "%gamemode%", gamemodeName))));
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_CHANGED_OTHER), Map.of("%player%", target.getName(), "%gamemode%", gamemodeName))));
             return true;
         }
-        commandSender.sendMessage(MiniMessage.miniMessage().deserialize(Message.getHelpMessage(Message.COMMAND_GAMEMODE_HELP)));
+        sender.sendMessage(MiniMessage.miniMessage().deserialize(Message.getHelpMessage(Message.COMMAND_GAMEMODE_HELP)));
         return true;
     }
 }
