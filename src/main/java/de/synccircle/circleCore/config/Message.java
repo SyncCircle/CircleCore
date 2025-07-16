@@ -1,0 +1,43 @@
+package de.synccircle.circleCore.config;
+
+import de.synccircle.circledeveloperapi.config.MainMessage;
+import de.synccircle.circledeveloperapi.util.StringUtil;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+public enum Message {
+
+    COMMAND_GAMEMODE_HELP(new String[]{"&7Nutze: /gamemode <gamemode>", "&7Nutze: /gamemode <gamemode> <spieler>"}),
+    COMMAND_GAMEMODE_INVALID(new String[]{"&7Dieser Gamemode ist ungültig. Meinst du: &d%suggestion%"}),
+    COMMAND_GAMEMODE_INVALID_PLAYER(new String[]{"&7Dieser Spieler ist nicht auf dem Server. Meinst du: &d%suggestion%"}),
+    COMMAND_GAMEMODE_CHANGED(new String[]{"&7Du bist nun im &d%gamemode%&7."}),
+    COMMAND_GAMEMODE_CHANGED_OTHER(new String[]{"&7Du hast &d%player% &7in den &d%gamemode% &7gesetzt."});
+
+    private final String[] defaultMessage;
+
+    @Setter
+    private String[] message;
+
+    Message(String[] defaultMessage) {
+        this.defaultMessage = defaultMessage;
+    }
+
+    public static String getMessageWithPrefix(Message message) {
+        return StringUtil.convertLegacyToMiniMessage(MainMessage.PREFIX.get() + message.get());
+    }
+
+    public static String getHelpMessage(Message message) {
+        StringBuilder helpMessage = new StringBuilder(MainMessage.PREFIX.get() + MainMessage.LINE.get() + "\n");
+        for(String var1000 : message.getMessage()) {
+           helpMessage.append(MainMessage.PREFIX.get()).append(var1000).append("\n");
+        }
+        helpMessage.append(MainMessage.PREFIX.get()).append(MainMessage.LINE.get());
+        helpMessage = new StringBuilder(StringUtil.convertLegacyToMiniMessage(helpMessage.toString()));
+        return helpMessage.toString();
+    }
+
+    public String get() {
+        return this.message[0];
+    }
+}

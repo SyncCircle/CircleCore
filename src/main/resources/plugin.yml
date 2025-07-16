@@ -1,0 +1,14 @@
+name: CircleCore
+version: ${project.version}
+main: de.synccircle.circleCore.CircleCore
+api-version: '1.21'
+authors: [ SyncCircle ]
+
+depend:
+  - CircleDeveloperAPI
+
+commands:
+  gamemode:
+    aliases:
+      - gm
+    permission: circle.command.gamemode

@@ -1,0 +1,29 @@
+package de.synccircle.circleCore;
+
+import de.synccircle.circleCore.command.GamemodeCommand;
+import de.synccircle.circleCore.service.MessageService;
+import de.synccircle.circledeveloperapi.CircleDeveloperAPI;
+import de.synccircle.circledeveloperapi.util.Command;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public final class CircleCore extends JavaPlugin {
+
+    private MessageService messageService;
+
+    @Override
+    public void onEnable() {
+        this.messageService = new MessageService(this);
+
+        this.init();
+    }
+
+    @Override
+    public void onDisable() {
+    }
+
+    private void init() {
+        this.messageService.load();
+
+        CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "gamemode", new GamemodeCommand(this)));
+    }
+}
