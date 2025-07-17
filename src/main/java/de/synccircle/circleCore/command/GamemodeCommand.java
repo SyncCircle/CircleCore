@@ -87,7 +87,7 @@ public class GamemodeCommand implements CommandExecutor {
 
             Player target = this.plugin.getServer().getPlayer(args[1]);
             if(target == null) {
-                sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_INVALID_PLAYER), Map.of("%suggestion%", new ComparisonUtil<>(args[1], this.plugin.getServer().getOnlinePlayers(), Player::getName).getBestMatch()))));
+                sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(MainMessage.getMessageWithPrefix(MainMessage.INVALID_PLAYER), Map.of("%suggestion%", new ComparisonUtil<>(args[1], this.plugin.getServer().getOnlinePlayers(), Player::getName).getBestMatch()))));
                 return true;
             }
 
