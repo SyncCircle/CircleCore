@@ -12,3 +12,37 @@ commands:
     aliases:
       - gm
     permission: circle.command.gamemode
+
+permissions:
+  circle.command.gamemode.self.0:
+    description: ''
+    children:
+      circle.command.gamemode: true
+  circle.command.gamemode.self.1:
+    description: ''
+    children:
+      circle.command.gamemode: true
+  circle.command.gamemode.self.2:
+    description: ''
+    children:
+      circle.command.gamemode: true
+  circle.command.gamemode.self.3:
+    description: ''
+    children:
+      circle.command.gamemode: true
+  circle.command.gamemode.other.0:
+    description: ''
+    children:
+      circle.command.gamemode: true
+  circle.command.gamemode.other.1:
+    description: ''
+    children:
+      circle.command.gamemode: true
+  circle.command.gamemode.other.2:
+    description: ''
+    children:
+      circle.command.gamemode: true
+  circle.command.gamemode.other.3:
+    description: ''
+    children:
+      circle.command.gamemode: true

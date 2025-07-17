@@ -58,7 +58,7 @@ public class GamemodeCommand implements CommandExecutor {
         if(args.length == 1) {
             if(!(sender instanceof Player player)) return true;
 
-            if(!player.hasPermission("circle.command.gamemode." + gamemode)) {
+            if(!player.hasPermission("circle.command.gamemode.self." + gamemode)) {
                 player.sendMessage(MiniMessage.miniMessage().deserialize((MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION))));
                 return true;
             }
@@ -69,13 +69,13 @@ public class GamemodeCommand implements CommandExecutor {
             }
 
             player.setGameMode(gamemode);
-            player.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_CHANGED), Map.of("%gamemode%", gamemodeName))));
+            player.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_CHANGED_SELF), Map.of("%gamemode%", gamemodeName))));
             return true;
         }
 
         //GameMode other
         if(args.length == 2) {
-            if(!sender.hasPermission("circle.command.gamemode." + gamemode + ".other")) {
+            if(!sender.hasPermission("circle.command.gamemode.other." + gamemode)) {
                 sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
@@ -92,7 +92,7 @@ public class GamemodeCommand implements CommandExecutor {
             }
 
             target.setGameMode(gamemode);
-            target.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_CHANGED), Map.of("%gamemode%", gamemodeName))));
+            target.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_CHANGED_SELF), Map.of("%gamemode%", gamemodeName))));
             sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_GAMEMODE_CHANGED_OTHER), Map.of("%player%", target.getName(), "%gamemode%", gamemodeName))));
             return true;
         }
