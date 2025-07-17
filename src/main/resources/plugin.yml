@@ -13,9 +13,9 @@ commands:
       - gm
     permission: circle.command.gamemode
   heal:
-    aliases:
-      - heilen
     permission: circle.command.heal
+  healall:
+    permission: circle.command.heal.all
 
 permissions:
   circle.command.gamemode.self.0:
@@ -59,3 +59,5 @@ permissions:
     description: ''
     children:
       circle.command.heal: true
+  circle.command.heal.all:
+    description: ''
