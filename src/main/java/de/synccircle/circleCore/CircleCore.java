@@ -1,6 +1,6 @@
 package de.synccircle.circleCore;
 
-import de.synccircle.circleCore.command.GamemodeCommand;
+import de.synccircle.circleCore.command.*;
 import de.synccircle.circleCore.service.MessageService;
 import de.synccircle.circledeveloperapi.CircleDeveloperAPI;
 import de.synccircle.circledeveloperapi.util.Command;
