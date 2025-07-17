@@ -11,8 +11,13 @@ public enum Message {
     COMMAND_GAMEMODE_HELP(new String[]{"&7Nutze: /gamemode <gamemode>", "&7Nutze: /gamemode <gamemode> <spieler>"}),
     COMMAND_GAMEMODE_INVALID(new String[]{"&7Dieser Gamemode ist ungültig. Meinst du: &d%suggestion%"}),
     COMMAND_GAMEMODE_INVALID_PLAYER(new String[]{"&7Dieser Spieler ist nicht auf dem Server. Meinst du: &d%suggestion%"}),
-    COMMAND_GAMEMODE_CHANGED(new String[]{"&7Du bist nun im &d%gamemode%&7."}),
-    COMMAND_GAMEMODE_CHANGED_OTHER(new String[]{"&7Du hast &d%player% &7in den &d%gamemode% &7gesetzt."});
+    COMMAND_GAMEMODE_CHANGED_SELF(new String[]{"&7Du bist nun im &d%gamemode%&7."}),
+    COMMAND_GAMEMODE_CHANGED_OTHER(new String[]{"&7Du hast &d%player% &7in den &d%gamemode% &7gesetzt."}),
+
+    COMMAND_HEAL_HELP(new String[]{"&7Nutze: /heal", "&7Nutze: /heal <spieler>"}),
+    COMMAND_HEAL_INVALID_PLAYER(new String[]{"&7Dieser Spieler ist nicht auf dem Server. Meinst du: &d%suggestion%"}),
+    COMMAND_HEAL_SUCCESS_SELF(new String[]{"&7Du wurdest geheilt."}),
+    COMMAND_HEAL_SUCCESS_OTHER(new String[]{"&7Du hast &d%player% &7geheilt."});
 
     private final String[] defaultMessage;
 
