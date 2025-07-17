@@ -4,7 +4,7 @@ main: de.synccircle.circleCore.CircleCore
 api-version: '1.21'
 authors: [ SyncCircle ]
 
-depend:
+softdepend:
   - CircleDeveloperAPI
 
 commands:
@@ -12,6 +12,10 @@ commands:
     aliases:
       - gm
     permission: circle.command.gamemode
+  heal:
+    aliases:
+      - heilen
+    permission: circle.command.heal
 
 permissions:
   circle.command.gamemode.self.0:
@@ -46,3 +50,12 @@ permissions:
     description: ''
     children:
       circle.command.gamemode: true
+
+  circle.command.heal.self:
+    description: ''
+    children:
+      circle.command.heal: true
+  circle.command.heal.other:
+    description: ''
+    children:
+      circle.command.heal: true
