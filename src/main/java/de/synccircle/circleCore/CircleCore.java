@@ -25,5 +25,8 @@ public final class CircleCore extends JavaPlugin {
         this.messageService.load();
 
         CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "gamemode", new GamemodeCommand(this)));
+
+        CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "heal", new HealCommand(this)));
+        CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "healall", new HealAllCommand(this)));
     }
 }
