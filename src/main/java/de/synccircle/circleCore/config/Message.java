@@ -21,7 +21,11 @@ public enum Message {
     COMMAND_FEED_HELP(new String[]{"&7Nutze: /feed", "&7Nutze: /feed <spieler>"}),
     COMMAND_FEED_SUCCESS_SELF(new String[]{"&7Du wurdest gefüttert."}),
     COMMAND_FEED_SUCCESS_OTHER(new String[]{"&7Du hast &d%player% &7gefüttert."}),
-    COMMAND_FEED_SUCCESS_ALL(new String[]{"&7Du hast alle Spieler gefüttert."});
+    COMMAND_FEED_SUCCESS_ALL(new String[]{"&7Du hast alle Spieler gefüttert."}),
+
+    COMMAND_FLY_HELP(new String[]{"&7Nutze: /fly", "&7Nutze: /fly <spieler>"}),
+    COMMAND_FLY_SUCCESS_SELF(new String[]{"&7Du bist nun im Flugmodus."}),
+    COMMAND_FLY_SUCCESS_OTHER(new String[]{"&7Du hast &d%player% &7in den Flugmodus gesetzt."});
 
     private final String[] defaultMessage;
 
