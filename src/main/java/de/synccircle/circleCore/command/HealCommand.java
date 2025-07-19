@@ -41,6 +41,7 @@ public class HealCommand implements CommandExecutor {
 
             player.setHealth(player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue());
             player.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_HEAL_SUCCESS_SELF)));
+            return true;
         }
 
         //Heal other
@@ -59,6 +60,7 @@ public class HealCommand implements CommandExecutor {
             target.setHealth(target.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue());
             target.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_HEAL_SUCCESS_SELF)));
             sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_HEAL_SUCCESS_OTHER), Map.of("%player%", target.getName()))));
+            return true;
         }
         sender.sendMessage(MiniMessage.miniMessage().deserialize(Message.getHelpMessage(Message.COMMAND_HEAL_HELP)));
         return true;

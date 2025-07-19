@@ -40,6 +40,7 @@ public class FeedCommand implements CommandExecutor {
 
             player.setFoodLevel(20);
             player.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_FEED_SUCCESS_SELF)));
+            return true;
         }
 
         //Heal other
@@ -58,6 +59,7 @@ public class FeedCommand implements CommandExecutor {
             target.setFoodLevel(20);
             target.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_FEED_SUCCESS_SELF)));
             sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_FEED_SUCCESS_OTHER), Map.of("%player%", target.getName()))));
+            return true;
         }
         sender.sendMessage(MiniMessage.miniMessage().deserialize(Message.getHelpMessage(Message.COMMAND_FEED_HELP)));
         return true;
