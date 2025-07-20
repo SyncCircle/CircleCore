@@ -1,5 +1,6 @@
 package de.synccircle.circleCore.manager;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -23,6 +24,14 @@ public class FlyManager {
         } else {
             flyingPlayers.remove(player.getUniqueId());
             player.setAllowFlight(false);
+        }
+    }
+
+    public void shutdown() {
+        for(Player player : Bukkit.getOnlinePlayers()) {
+            if(this.isFlying(player)) {
+                this.setFlying(player, false);
+            }
         }
     }
 }
