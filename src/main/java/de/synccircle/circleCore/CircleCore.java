@@ -1,6 +1,7 @@
 package de.synccircle.circleCore;
 
 import de.synccircle.circleCore.command.*;
+import de.synccircle.circleCore.listener.PlayerJoinListener;
 import de.synccircle.circleCore.service.MessageService;
 import de.synccircle.circledeveloperapi.CircleDeveloperAPI;
 import de.synccircle.circledeveloperapi.util.Command;
@@ -23,6 +24,8 @@ public final class CircleCore extends JavaPlugin {
 
     private void init() {
         this.messageService.load();
+
+        this.getServer().getPluginManager().registerEvents(new PlayerJoinListener(), this);
 
         CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "feedall", new FeedAllCommand(this)));
         CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "feed", new FeedCommand(this)));
