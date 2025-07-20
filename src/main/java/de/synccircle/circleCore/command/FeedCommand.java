@@ -33,8 +33,8 @@ public class FeedCommand implements CommandExecutor {
         if(args.length == 0) {
             if(!(sender instanceof Player player)) return true;
 
-            if(!sender.hasPermission("circle.command.feed.self")) {
-                sender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+            if(!player.hasPermission("circle.command.feed.self")) {
+                player.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 
@@ -43,7 +43,7 @@ public class FeedCommand implements CommandExecutor {
             return true;
         }
 
-        //Heal other
+        //Feed other
         if(args.length == 1) {
             if(!sender.hasPermission("circle.command.feed.other")) {
                 sender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));

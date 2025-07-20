@@ -34,8 +34,8 @@ public class HealCommand implements CommandExecutor {
         if(args.length == 0) {
             if(!(sender instanceof Player player)) return true;
 
-            if(!sender.hasPermission("circle.command.heal.self")) {
-                sender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+            if(!player.hasPermission("circle.command.heal.self")) {
+                player.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
                 return true;
             }
 
