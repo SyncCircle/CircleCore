@@ -29,6 +29,8 @@ public final class CircleCore extends JavaPlugin {
 
         this.getServer().getPluginManager().registerEvents(new PlayerJoinListener(), this);
 
+        CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "enderchest", new EnderChestCommand(this)));
+
         CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "feedall", new FeedAllCommand(this)));
         CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "feed", new FeedCommand(this)));
 
