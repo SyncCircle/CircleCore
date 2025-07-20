@@ -31,7 +31,9 @@ public enum Message {
     COMMAND_HEAL_HELP(new String[]{"&7Nutze: /heal", "&7Nutze: /heal <spieler>"}),
     COMMAND_HEAL_SUCCESS_SELF(new String[]{"&7Du wurdest geheilt."}),
     COMMAND_HEAL_SUCCESS_OTHER(new String[]{"&7Du hast &d%player% &7geheilt."}),
-    COMMAND_HEAL_SUCCESS_ALL(new String[]{"&7Du hast alle Spieler geheilt."});
+    COMMAND_HEAL_SUCCESS_ALL(new String[]{"&7Du hast alle Spieler geheilt."}),
+
+    COMMAND_INVENTORYSEE_HELP(new String[]{"&7Nutze: /inventorysee <spieler>"});
 
     private final String[] defaultMessage;
 
