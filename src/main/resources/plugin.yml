@@ -8,6 +8,10 @@ softdepend:
   - CircleDeveloperAPI
 
 commands:
+  enderchest:
+    aliases:
+      - ec
+    permission: circle.command.enderchest
   feedall:
     permission: circle.command.feed.all
   feed:
@@ -24,6 +28,15 @@ commands:
     permission: circle.command.heal
 
 permissions:
+  circle.command.enderchest.self:
+    description: ''
+    children:
+      circle.command.enderchest: true
+  circle.command.enderchest.other:
+    description: ''
+    children:
+      circle.command.enderchest: true
+
   circle.command.feed.all:
     description: ''
   circle.command.feed.self:
