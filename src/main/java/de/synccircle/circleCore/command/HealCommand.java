@@ -26,7 +26,7 @@ public class HealCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(!sender.hasPermission("circle.command.heal")) {
-            sender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
             return true;
         }
 
@@ -35,7 +35,7 @@ public class HealCommand implements CommandExecutor {
             if(!(sender instanceof Player player)) return true;
 
             if(!player.hasPermission("circle.command.heal.self")) {
-                player.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+                player.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 
@@ -47,7 +47,7 @@ public class HealCommand implements CommandExecutor {
         //Heal other
         if(args.length == 1) {
             if(!sender.hasPermission("circle.command.heal.other")) {
-                sender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+                sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 

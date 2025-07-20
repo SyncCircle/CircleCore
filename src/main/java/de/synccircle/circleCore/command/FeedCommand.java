@@ -25,7 +25,7 @@ public class FeedCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(!sender.hasPermission("circle.command.feed")) {
-            sender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
             return true;
         }
 
@@ -46,7 +46,7 @@ public class FeedCommand implements CommandExecutor {
         //Feed other
         if(args.length == 1) {
             if(!sender.hasPermission("circle.command.feed.other")) {
-                sender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+                sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 

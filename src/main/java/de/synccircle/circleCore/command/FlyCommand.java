@@ -27,7 +27,7 @@ public class FlyCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(!sender.hasPermission("circle.command.fly")) {
-            sender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
             return true;
         }
 
@@ -36,12 +36,12 @@ public class FlyCommand implements CommandExecutor {
             if(!(sender instanceof Player player)) return true;
 
             if(!player.hasPermission("circle.command.fly.self")) {
-                player.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+                player.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 
             if(player.getGameMode() == GameMode.CREATIVE) {
-                player.sendMessage(Message.getMessageWithPrefix(Message.COMMAND_FLY_FAILED_SELF));
+                player.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_FLY_FAILED_SELF)));
                 return true;
             }
 
@@ -69,7 +69,7 @@ public class FlyCommand implements CommandExecutor {
             }
 
             if(target.getGameMode() == GameMode.CREATIVE) {
-                sender.sendMessage(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_FLY_FAILED_OTHER), Map.of("%player%", target.getName())));
+                sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_FLY_FAILED_OTHER), Map.of("%player%", target.getName()))));
                 return true;
             }
 

@@ -27,7 +27,7 @@ public class GamemodeCommand implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if(!sender.hasPermission("circle.command.gamemode")) {
-            sender.sendMessage(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION));
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
             return true;
         }
 
@@ -59,7 +59,7 @@ public class GamemodeCommand implements CommandExecutor {
             if(!(sender instanceof Player player)) return true;
 
             if(!player.hasPermission("circle.command.gamemode.self." + gamemode)) {
-                player.sendMessage(MiniMessage.miniMessage().deserialize((MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION))));
+                player.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 
