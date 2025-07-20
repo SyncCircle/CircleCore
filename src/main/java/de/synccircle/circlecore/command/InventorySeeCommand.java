@@ -1,6 +1,7 @@
 package de.synccircle.circlecore.command;
 
 import de.synccircle.circlecore.CircleCore;
+import de.synccircle.circlecore.config.Message;
 import de.synccircle.circledeveloperapi.config.MainMessage;
 import de.synccircle.circledeveloperapi.util.ComparisonUtil;
 import de.synccircle.circledeveloperapi.util.StringUtil;
@@ -41,6 +42,7 @@ public class InventorySeeCommand implements CommandExecutor {
             return true;
         }
 
+        player.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_INVENTORYSEE_HELP)));
         return true;
     }
 }
