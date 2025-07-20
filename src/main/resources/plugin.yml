@@ -26,6 +26,10 @@ commands:
     permission: circle.command.heal.all
   heal:
     permission: circle.command.heal
+  inventorysee:
+    aliases:
+      - invsee
+    permission: circle.command.inventorysee
 
 permissions:
   circle.command.enderchest.self:
@@ -100,3 +104,6 @@ permissions:
     description: ''
     children:
       circle.command.heal: true
+
+  circle.command.inventorysee:
+    description: ''
