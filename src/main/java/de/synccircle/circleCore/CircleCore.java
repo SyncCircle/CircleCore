@@ -2,6 +2,7 @@ package de.synccircle.circleCore;
 
 import de.synccircle.circleCore.command.*;
 import de.synccircle.circleCore.listener.PlayerJoinListener;
+import de.synccircle.circleCore.manager.FlyManager;
 import de.synccircle.circleCore.service.MessageService;
 import de.synccircle.circledeveloperapi.CircleDeveloperAPI;
 import de.synccircle.circledeveloperapi.util.Command;
@@ -20,6 +21,7 @@ public final class CircleCore extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        new FlyManager().shutdown();
     }
 
     private void init() {
