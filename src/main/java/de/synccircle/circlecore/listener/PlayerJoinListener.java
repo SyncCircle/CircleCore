@@ -1,6 +1,6 @@
-package de.synccircle.circleCore.listener;
+package de.synccircle.circlecore.listener;
 
-import de.synccircle.circleCore.manager.FlyManager;
+import de.synccircle.circlecore.manager.FlyManager;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;

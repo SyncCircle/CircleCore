@@ -1,9 +1,9 @@
-package de.synccircle.circleCore;
+package de.synccircle.circlecore;
 
-import de.synccircle.circleCore.command.*;
-import de.synccircle.circleCore.listener.PlayerJoinListener;
-import de.synccircle.circleCore.manager.FlyManager;
-import de.synccircle.circleCore.service.MessageService;
+import de.synccircle.circlecore.command.*;
+import de.synccircle.circlecore.listener.PlayerJoinListener;
+import de.synccircle.circlecore.manager.FlyManager;
+import de.synccircle.circlecore.service.MessageService;
 import de.synccircle.circledeveloperapi.CircleDeveloperAPI;
 import de.synccircle.circledeveloperapi.util.Command;
 import org.bukkit.plugin.java.JavaPlugin;

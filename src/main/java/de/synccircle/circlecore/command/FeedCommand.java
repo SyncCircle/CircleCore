@@ -1,6 +1,7 @@
-package de.synccircle.circleCore.command;
+package de.synccircle.circlecore.command;
 
-import de.synccircle.circleCore.CircleCore;
+import de.synccircle.circlecore.CircleCore;
+import de.synccircle.circlecore.config.Message;
 import de.synccircle.circledeveloperapi.config.MainMessage;
 import de.synccircle.circledeveloperapi.util.ComparisonUtil;
 import de.synccircle.circledeveloperapi.util.StringUtil;
@@ -13,38 +14,39 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
-public class EnderChestCommand implements CommandExecutor {
+public class FeedCommand implements CommandExecutor {
 
     private final CircleCore plugin;
 
-    public EnderChestCommand(CircleCore plugin) {
+    public FeedCommand(CircleCore plugin) {
         this.plugin = plugin;
     }
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if(!sender.hasPermission("circle.command.enderchest")) {
+        if(!sender.hasPermission("circle.command.feed")) {
             sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
             return true;
         }
 
-        if(!(sender instanceof Player player)) return true;
-
-        //Enderchest self
+        //Feed self
         if(args.length == 0) {
-            if(!player.hasPermission("circle.command.enderchest.self")) {
+            if(!(sender instanceof Player player)) return true;
+
+            if(!player.hasPermission("circle.command.feed.self")) {
                 player.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 
-            player.openInventory(player.getEnderChest());
+            player.setFoodLevel(20);
+            player.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_FEED_SUCCESS_SELF)));
             return true;
         }
 
-        //Enderchest other
+        //Feed other
         if(args.length == 1) {
-            if(!player.hasPermission("circle.command.enderchest.other")) {
-                player.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
+            if(!sender.hasPermission("circle.command.feed.other")) {
+                sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 
@@ -54,10 +56,12 @@ public class EnderChestCommand implements CommandExecutor {
                 return true;
             }
 
-            player.openInventory(target.getEnderChest());
+            target.setFoodLevel(20);
+            target.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_FEED_SUCCESS_SELF)));
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_FEED_SUCCESS_OTHER), Map.of("%player%", target.getName()))));
             return true;
         }
-
+        sender.sendMessage(MiniMessage.miniMessage().deserialize(Message.getHelpMessage(Message.COMMAND_FEED_HELP)));
         return true;
     }
 }

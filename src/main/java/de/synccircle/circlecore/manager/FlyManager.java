@@ -1,4 +1,4 @@
-package de.synccircle.circleCore.manager;
+package de.synccircle.circlecore.manager;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;

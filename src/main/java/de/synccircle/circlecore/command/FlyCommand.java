@@ -1,8 +1,8 @@
-package de.synccircle.circleCore.command;
+package de.synccircle.circlecore.command;
 
-import de.synccircle.circleCore.CircleCore;
-import de.synccircle.circleCore.config.Message;
-import de.synccircle.circleCore.manager.FlyManager;
+import de.synccircle.circlecore.CircleCore;
+import de.synccircle.circlecore.config.Message;
+import de.synccircle.circlecore.manager.FlyManager;
 import de.synccircle.circledeveloperapi.config.MainMessage;
 import de.synccircle.circledeveloperapi.util.ComparisonUtil;
 import de.synccircle.circledeveloperapi.util.StringUtil;

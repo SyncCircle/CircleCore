@@ -1,6 +1,6 @@
-package de.synccircle.circleCore.service;
+package de.synccircle.circlecore.service;
 
-import de.synccircle.circleCore.config.Message;
+import de.synccircle.circlecore.config.Message;
 import de.synccircle.circledeveloperapi.CircleDeveloperAPI;
 import de.synccircle.circledeveloperapi.util.Configuration;
 import org.bukkit.plugin.Plugin;

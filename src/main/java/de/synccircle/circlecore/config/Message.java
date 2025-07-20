@@ -1,4 +1,4 @@
-package de.synccircle.circleCore.config;
+package de.synccircle.circlecore.config;
 
 import de.synccircle.circledeveloperapi.config.MainMessage;
 import de.synccircle.circledeveloperapi.util.StringUtil;

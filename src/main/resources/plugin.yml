@@ -1,6 +1,6 @@
 name: CircleCore
 version: ${project.version}
-main: de.synccircle.circleCore.CircleCore
+main: de.synccircle.circlecore.CircleCore
 api-version: '1.21'
 authors: [ SyncCircle ]
 

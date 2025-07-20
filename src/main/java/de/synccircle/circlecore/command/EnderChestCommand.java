@@ -1,12 +1,10 @@
-package de.synccircle.circleCore.command;
+package de.synccircle.circlecore.command;
 
-import de.synccircle.circleCore.CircleCore;
-import de.synccircle.circleCore.config.Message;
+import de.synccircle.circlecore.CircleCore;
 import de.synccircle.circledeveloperapi.config.MainMessage;
 import de.synccircle.circledeveloperapi.util.ComparisonUtil;
 import de.synccircle.circledeveloperapi.util.StringUtil;
 import net.kyori.adventure.text.minimessage.MiniMessage;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -15,39 +13,38 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
-public class HealCommand implements CommandExecutor {
+public class EnderChestCommand implements CommandExecutor {
 
     private final CircleCore plugin;
 
-    public HealCommand(CircleCore plugin) {
+    public EnderChestCommand(CircleCore plugin) {
         this.plugin = plugin;
     }
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
-        if(!sender.hasPermission("circle.command.heal")) {
+        if(!sender.hasPermission("circle.command.enderchest")) {
             sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
             return true;
         }
 
-        //Heal self
-        if(args.length == 0) {
-            if(!(sender instanceof Player player)) return true;
+        if(!(sender instanceof Player player)) return true;
 
-            if(!player.hasPermission("circle.command.heal.self")) {
+        //Enderchest self
+        if(args.length == 0) {
+            if(!player.hasPermission("circle.command.enderchest.self")) {
                 player.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 
-            player.setHealth(player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue());
-            player.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_HEAL_SUCCESS_SELF)));
+            player.openInventory(player.getEnderChest());
             return true;
         }
 
-        //Heal other
+        //Enderchest other
         if(args.length == 1) {
-            if(!sender.hasPermission("circle.command.heal.other")) {
-                sender.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
+            if(!player.hasPermission("circle.command.enderchest.other")) {
+                player.sendMessage(MiniMessage.miniMessage().deserialize(MainMessage.getMessageWithPrefix(MainMessage.NO_PERMISSION)));
                 return true;
             }
 
@@ -57,12 +54,10 @@ public class HealCommand implements CommandExecutor {
                 return true;
             }
 
-            target.setHealth(target.getAttribute(Attribute.GENERIC_MAX_HEALTH).getBaseValue());
-            target.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_HEAL_SUCCESS_SELF)));
-            sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_HEAL_SUCCESS_OTHER), Map.of("%player%", target.getName()))));
+            player.openInventory(target.getEnderChest());
             return true;
         }
-        sender.sendMessage(MiniMessage.miniMessage().deserialize(Message.getHelpMessage(Message.COMMAND_HEAL_HELP)));
+
         return true;
     }
 }
