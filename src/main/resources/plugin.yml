@@ -8,20 +8,42 @@ softdepend:
   - CircleDeveloperAPI
 
 commands:
+  feedall:
+    permission: circle.command.feed.all
+  feed:
+    permission: circle.command.feed
+  fly:
+    permission: circle.command.fly
   gamemode:
     aliases:
       - gm
     permission: circle.command.gamemode
-  heal:
-    permission: circle.command.heal
   healall:
     permission: circle.command.heal.all
-  feed:
-    permission: circle.command.feed
-  feedall:
-    permission: circle.command.feed.all
+  heal:
+    permission: circle.command.heal
 
 permissions:
+  circle.command.feed.all:
+    description: ''
+  circle.command.feed.self:
+    description: ''
+    children:
+      circle.command.feed: true
+  circle.command.feed.other:
+    description: ''
+    children:
+      circle.command.feed: true
+
+  circle.command.fly.self:
+    description: ''
+    children:
+      circle.command.fly: true
+  circle.command.fly.other:
+    description: ''
+    children:
+      circle.command.fly: true
+
   circle.command.gamemode.self.0:
     description: ''
     children:
@@ -55,6 +77,8 @@ permissions:
     children:
       circle.command.gamemode: true
 
+  circle.command.heal.all:
+    description: ''
   circle.command.heal.self:
     description: ''
     children:
@@ -63,16 +87,3 @@ permissions:
     description: ''
     children:
       circle.command.heal: true
-  circle.command.heal.all:
-    description: ''
-
-  circle.command.feed.self:
-    description: ''
-    children:
-      circle.command.feed: true
-  circle.command.feed.other:
-    description: ''
-    children:
-      circle.command.feed: true
-  circle.command.feed.all:
-    description: ''
