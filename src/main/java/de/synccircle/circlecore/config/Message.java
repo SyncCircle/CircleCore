@@ -8,6 +8,8 @@ import lombok.Setter;
 @Getter
 public enum Message {
 
+    COMMAND_ENDERCHEST_HELP(new String[]{"&7Nutze: /enderchest", "&7Nutze: /enderchest <spieler>"}),
+
     COMMAND_FEED_HELP(new String[]{"&7Nutze: /feed", "&7Nutze: /feed <spieler>"}),
     COMMAND_FEED_SUCCESS_SELF(new String[]{"&7Du wurdest gefüttert."}),
     COMMAND_FEED_SUCCESS_OTHER(new String[]{"&7Du hast &d%player% &7gefüttert."}),
