@@ -10,11 +10,11 @@ public class FlyManager {
 
     private static final List<UUID> flyingPlayers = new ArrayList<>();
 
-    public static boolean isFlying(Player player) {
+    public boolean isFlying(Player player) {
         return flyingPlayers.contains(player.getUniqueId());
     }
 
-    public static void setFlying(Player player, boolean value) {
+    public void setFlying(Player player, boolean value) {
         if(value) {
             if(!flyingPlayers.contains(player.getUniqueId())) {
                 flyingPlayers.add(player.getUniqueId());

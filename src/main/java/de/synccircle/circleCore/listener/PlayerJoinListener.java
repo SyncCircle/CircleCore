@@ -9,6 +9,6 @@ public class PlayerJoinListener implements Listener {
 
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
-        if(FlyManager.isFlying(event.getPlayer()) && !event.getPlayer().hasPermission("circle.command.fly.self")) FlyManager.setFlying(event.getPlayer(), false);
+        if(new FlyManager().isFlying(event.getPlayer()) && !event.getPlayer().hasPermission("circle.command.fly.self")) new FlyManager().setFlying(event.getPlayer(), false);
     }
 }

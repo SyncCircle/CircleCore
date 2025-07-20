@@ -45,11 +45,11 @@ public class FlyCommand implements CommandExecutor {
                 return true;
             }
 
-            if(!FlyManager.isFlying(player)) {
-                FlyManager.setFlying(player, true);
+            if(!new FlyManager().isFlying(player)) {
+                new FlyManager().setFlying(player, true);
                 player.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_FLY_ON_SELF)));
             } else {
-                FlyManager.setFlying(player, false);
+                new FlyManager().setFlying(player, false);
                 player.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_FLY_OFF_SELF)));
             }
             return true;
@@ -73,12 +73,12 @@ public class FlyCommand implements CommandExecutor {
                 return true;
             }
 
-            if(!FlyManager.isFlying(target)) {
-                FlyManager.setFlying(target, true);
+            if(!new FlyManager().isFlying(target)) {
+                new FlyManager().setFlying(target, true);
                 target.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_FLY_ON_SELF)));
                 sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_FLY_ON_OTHER), Map.of("%player%", target.getName()))));
             } else {
-                FlyManager.setFlying(target, false);
+                new FlyManager().setFlying(target, false);
                 target.sendMessage(MiniMessage.miniMessage().deserialize(Message.getMessageWithPrefix(Message.COMMAND_FLY_OFF_SELF)));
                 sender.sendMessage(MiniMessage.miniMessage().deserialize(StringUtil.replacePlaceholder(Message.getMessageWithPrefix(Message.COMMAND_FLY_OFF_OTHER), Map.of("%player%", target.getName()))));
             }
