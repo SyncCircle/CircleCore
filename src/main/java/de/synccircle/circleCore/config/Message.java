@@ -24,8 +24,12 @@ public enum Message {
     COMMAND_FEED_SUCCESS_ALL(new String[]{"&7Du hast alle Spieler gefüttert."}),
 
     COMMAND_FLY_HELP(new String[]{"&7Nutze: /fly", "&7Nutze: /fly <spieler>"}),
-    COMMAND_FLY_SUCCESS_SELF(new String[]{"&7Du bist nun im Flugmodus."}),
-    COMMAND_FLY_SUCCESS_OTHER(new String[]{"&7Du hast &d%player% &7in den Flugmodus gesetzt."});
+    COMMAND_FLY_ON_SELF(new String[]{"&7Du bist nun im Flugmodus."}),
+    COMMAND_FLY_OFF_SELF(new String[]{"&7Du bist nun nicht mehr im Flugmodus."}),
+    COMMAND_FLY_FAILED_SELF(new String[]{"&7Du bist im &dKreativmodus&7, weshalb du nicht den Flugmodus ändern kannst."}),
+    COMMAND_FLY_ON_OTHER(new String[]{"&7Der Spieler &d%player% &7ist nun im Flugmodus."}),
+    COMMAND_FLY_OFF_OTHER(new String[]{"&7Der Spieler &d%player% &7ist nun nicht mehr im Flugmodus."}),
+    COMMAND_FLY_FAILED_OTHER(new String[]{"&7Der Spieler &d%player% ist im &dKreativmodus&7, weshalb du nicht den Flugmodus ändern kannst."});
 
     private final String[] defaultMessage;
 
