@@ -18,9 +18,11 @@ public class FlyManager {
         if(value) {
             if(!flyingPlayers.contains(player.getUniqueId())) {
                 flyingPlayers.add(player.getUniqueId());
+                player.setAllowFlight(true);
             }
         } else {
             flyingPlayers.remove(player.getUniqueId());
+            player.setAllowFlight(false);
         }
     }
 }
