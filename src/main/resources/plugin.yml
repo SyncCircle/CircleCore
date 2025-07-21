@@ -30,6 +30,11 @@ commands:
     aliases:
       - invsee
     permission: circle.command.inventorysee
+  workbench:
+    aliases:
+      - wb
+      - craft
+    permission: circle.command.workbench
 
 permissions:
   circle.command.enderchest.self:
@@ -106,4 +111,7 @@ permissions:
       circle.command.heal: true
 
   circle.command.inventorysee:
+    description: ''
+
+  circle.command.workbench:
     description: ''
