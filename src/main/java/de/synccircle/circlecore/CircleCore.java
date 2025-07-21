@@ -42,5 +42,7 @@ public final class CircleCore extends JavaPlugin {
         CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "heal", new HealCommand(this)));
 
         CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "inventorysee", new InventorySeeCommand(this)));
+
+        CircleDeveloperAPI.getInstance().getCommandService().registerCommand(new Command(this, "workbench", new WorkBenchCommand()));
     }
 }
