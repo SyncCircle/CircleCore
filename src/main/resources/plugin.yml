@@ -8,6 +8,8 @@ softdepend:
   - CircleDeveloperAPI
 
 commands:
+  anvil:
+    permission: circle.command.anvil
   enderchest:
     aliases:
       - ec
@@ -33,6 +35,9 @@ commands:
     permission: circle.command.workbench
 
 permissions:
+  circle.command.anvil:
+    description: ''
+
   circle.command.enderchest.self:
     description: ''
     children:
